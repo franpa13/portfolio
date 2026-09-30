@@ -3,6 +3,7 @@ import { ExperiencieSection } from './components/ExperiencieSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { WebCapabilitiesSection } from './components/WebCapabilitiesSection';
 import { ContactSection } from './components/ContactSection';
+import { AboutSection } from './components/AboutSection';
 import { GoToHero } from './layout/GoToHero';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -16,6 +17,7 @@ export default function WebDeveloperPortfolio() {
 			<GoToHero>
 				<ProjectsSection />
 				<ExperiencieSection />
+				<AboutSection />
 				<WebCapabilitiesSection />
 				<ContactSection />
 				<Footer />

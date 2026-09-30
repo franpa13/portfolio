@@ -2,6 +2,31 @@ import React from 'react';
 import { ExperienceCard, ExperienceCardProps } from './ExperienceCard';
 import { SectionHeader } from './SectionHeader';
 
+const TimelineNode = ({ isCurrent, className }: { isCurrent: boolean; className: string }) => (
+	<div className={`hidden lg:flex absolute top-5 w-8 h-8 items-center justify-center ${className}`}>
+		{/* Halo */}
+		<span className="absolute inset-0 rounded-full bg-sky-500/20 blur-md" />
+
+		{/* Onda para trabajos actuales */}
+		{isCurrent && (
+			<span className="absolute inset-0 rounded-full border border-emerald-400/60 animate-ping" />
+		)}
+
+		{/* Anillo con degradado */}
+		<span className="relative w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-br from-sky-400/70 via-slate-500/40 to-indigo-400/70">
+			<span className="flex w-full h-full items-center justify-center rounded-full bg-[#0d1117]">
+				{/* Núcleo */}
+				<span
+					className={`w-2.5 h-2.5 rounded-full ${isCurrent
+						? "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]"
+						: "bg-sky-300 shadow-[0_0_10px_rgba(125,211,252,0.8)]"
+						}`}
+				/>
+			</span>
+		</span>
+	</div>
+);
+
 
 export const experiences: ExperienceCardProps[] = [
 	{
@@ -140,7 +165,7 @@ export const experiences: ExperienceCardProps[] = [
 ];
 export const ExperiencieSection = () => {
 	return (
-		<section id="experience" className="py-3 sm:py-20 px-4 lg:px-4">
+		<section id="experience" className="py-3 sm:py-20 px-4 sm:px-6">
 			<div className="max-w-6xl mx-auto">
 
 				<SectionHeader
@@ -159,7 +184,7 @@ export const ExperiencieSection = () => {
 					<div className="absolute left-1/2 top-0 h-full w-[1px] hidden lg:block">
 
 						{/* Línea principal */}
-						<div className="absolute inset-0 bg-gradient-to-b from-blue-500 to-purple-600" />
+						<div className="absolute inset-0 bg-gradient-to-b from-sky-400/60 via-indigo-400/40 to-slate-600/20" />
 
 						{/* Fade superior */}
 						<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[12px] h-10 bg-gradient-to-b from-[#0d1117] to-transparent blur-md" />
@@ -180,8 +205,14 @@ export const ExperiencieSection = () => {
 									: "lg:self-end lg:pl-10"
 									}`}
 							>
+								{/* Conector entre el punto y la tarjeta */}
+								<div className={`hidden lg:block absolute top-[2.2rem] h-px w-10 ${index % 2 === 0 ? "right-0 bg-gradient-to-l" : "left-0 bg-gradient-to-r"} from-sky-400/50 to-transparent`} />
+
 								{/* Punto del timeline */}
-								<div className={`hidden lg:block absolute top-6 w-6 h-6 rounded-full border-2 border-purple-400 bg-[#0d1117] ${index % 2 === 0 ? "-right-3" : "-left-3"}  `}></div>
+								<TimelineNode
+									isCurrent={/actualidad|presente/i.test(exp.date)}
+									className={index % 2 === 0 ? "-right-4" : "-left-4"}
+								/>
 								<ExperienceCard {...exp} />
 							</div>
 						))}

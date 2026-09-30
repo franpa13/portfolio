@@ -7,12 +7,13 @@ export interface SocialLinksType {
 }
 interface Props {
   socials: SocialLinksType[]
+  className?: string
 }
-const SocialLinks = ({ socials }: Props) => {
+const SocialLinks = ({ socials, className = "mt-8 sm:mt-12" }: Props) => {
 
 
   return (
-    <div className="flex justify-center gap-4 sm:gap-6 mt-8 sm:mt-12">
+    <div className={`flex justify-center gap-4 sm:gap-6 ${className}`}>
       {socials.map(({ name, icon: Icon, href }) => (
         <a
           key={name}

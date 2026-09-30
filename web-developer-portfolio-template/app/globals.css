@@ -55,6 +55,36 @@ body {
 	animation: float 6s ease-in-out infinite;
 }
 
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.animate-marquee {
+	animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+	animation-play-state: paused;
+}
+
+.mask-fade-x {
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (min-width: 768px) {
+	.md\:mask-fade-r {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 70%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 8%, #000 70%, transparent);
+	}
+}
+
 .animate-pulse-slow {
 	animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

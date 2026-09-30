@@ -111,8 +111,8 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-5 my-0 px-4 scroll-mt-20">
-      <div className="max-w-4xl mx-auto sm:px-6">
+    <section id="contact" className="py-5 my-0 px-4 sm:px-6 scroll-mt-20">
+      <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-8">
           <h2 className="text-xl flex items-center justify-center gap-1 md:gap-2 sm:text-2xl font-bold text-center text-white">

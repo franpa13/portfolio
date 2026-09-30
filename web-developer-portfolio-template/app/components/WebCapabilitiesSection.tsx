@@ -4,7 +4,7 @@ import { FaHtml5, FaReact, FaGitAlt, FaNode } from "react-icons/fa";
 import { IoLogoCss3 } from "react-icons/io";
 import { BiLogoJavascript, BiLogoTypescript } from "react-icons/bi";
 import { RiNextjsLine } from "react-icons/ri";
-import { SiMysql, SiTailwindcss, SiExpress } from "react-icons/si";
+import { SiMysql, SiTailwindcss, SiExpress, SiNestjs } from "react-icons/si";
 import { BiLogoPostgresql } from "react-icons/bi";
 
 import { IoLogoFigma } from "react-icons/io5";
@@ -27,6 +27,7 @@ export const WebCapabilitiesSection = () => {
 		{ icon: SiRedux, name: "Redux", color: "#593d88" },
 		{ icon: FaNode, name: "Node.js", color: "#339933" },
 		{ icon: SiExpress, name: "Express", color: "#FFFFFF" },
+		{ icon: SiNestjs, name: "NestJS", color: "#E0234E" },
 		{ icon: SiMysql, name: "MySQL", color: "#4479A1" },
 		{ icon: BiLogoPostgresql, name: "PostgreSQL", color: "#336791" },
 		{ icon: FaGitAlt, name: "Git", color: "#F05032" },
@@ -57,11 +58,11 @@ export const WebCapabilitiesSection = () => {
 	const minWidth = isSmallScreen ? "90px" : "150px";
 
 	return (
-		<section id="tech" className="py-5 my-24 relative overflow-hidden">
+		<section id="tech" className="py-5 my-24 px-4 sm:px-6 relative overflow-hidden scroll-mt-20">
 			{/* Elementos decorativos de fondo */}
 
 
-			<div className="max-w-full  mx-auto relative z-10">
+			<div className="max-w-6xl mx-auto relative z-10">
 				<SectionHeader
 				icon="/gifs/tecnologia.gif"
 	
@@ -75,7 +76,7 @@ export const WebCapabilitiesSection = () => {
 				/>
 
 				{/* Marquee optimizado para diferentes tamaños de pantalla */}
-				<div className="overflow-hidden py-0 lg:py-4 relative">
+				<div className="overflow-hidden py-0 lg:py-4 relative mask-fade-x">
 
 
 					<motion.div

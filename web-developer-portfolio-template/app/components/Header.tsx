@@ -1,19 +1,28 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import {
 
-  Briefcase,
-  FolderKanban,
-  Mail,
-  User,
-} from "lucide-react";
+interface NavItem {
+  id: string;
+  label: string;
+  children?: { id: string; label: string }[];
+}
 
-const NAV_ITEMS = [
-{ id: "hero", label: "Sobre mí", icon: User },
-  { id: "experience", label: "Experiencia", icon: Briefcase },
-  { id: "work", label: "Proyectos", icon: FolderKanban },
-  { id: "contact", label: "Contacto", icon: Mail },
+const NAV_ITEMS: NavItem[] = [
+  { id: "hero", label: "Inicio" },
+  { id: "work", label: "Proyectos" },
+  { id: "experience", label: "Experiencia" },
+  {
+    id: "about",
+    label: "Sobre mí",
+    children: [
+      { id: "about-me", label: "¿Quién soy?" },
+      { id: "education", label: "Educación" },
+      { id: "tech", label: "Habilidades" },
+      { id: "community", label: "Comunidades" },
+    ],
+  },
+  { id: "contact", label: "Contacto" },
 ];
 
 export const Header = () => {
@@ -69,53 +78,71 @@ export const Header = () => {
     };
   }, []);
 
+  // sectionId: la sección principal que queda activa en el menú
+  const scrollTo = (e: React.MouseEvent, targetId: string, sectionId: string) => {
+    e.preventDefault();
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    isScrollingRef.current = true;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setActiveId(sectionId);
+    (e.currentTarget as HTMLElement).blur();
+    setTimeout(() => {
+      isScrollingRef.current = false;
+      window.history.replaceState(null, "", `#${targetId}`);
+    }, 800);
+  };
+
   return (
-    <header className="hidden lg:block fixed top-4 left-1/2 z-50 -translate-x-1/2">
-      <div className="flex gap-2 px-5 py-3 rounded-2xl bg-[#0d1117]/80 backdrop-blur-md shadow-[0_0_25px_rgba(59,130,246,0.15)]">
-        <nav className="flex items-center gap-6">
+    <header className="hidden lg:block fixed top-0 inset-x-0 z-50 px-4 sm:px-6 bg-black/80 backdrop-blur-md border-b border-white/10">
+      <div className="max-w-6xl mx-auto">
+        <nav className="flex items-center justify-center gap-6">
           {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
+            const isActive = activeId === item.id;
 
             return (
+              <div key={item.id} className="group relative">
                 <a
-                  key={item.id}
                   href={`#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const target = document.getElementById(item.id);
-                    if (!target) return;
-                    isScrollingRef.current = true;
-                    target.scrollIntoView({ behavior: "smooth", block: "start" });
-                    setActiveId(item.id);
-                    setTimeout(() => {
-                      isScrollingRef.current = false;
-                      window.history.replaceState(null, "", `#${item.id}`);
-                    }, 800);
-                  }}
-                  aria-current={activeId === item.id ? "page" : undefined}
-                  className={`group flex items-center gap-2
-                    px-4 py-2 rounded-xl
-                    text-sm font-medium
-                    text-gray-300
-                    transition-all duration-300
-                    hover:text-white hover:bg-white/5 hover:scale-[1.05] hover:shadow-[0_0_18px_rgba(139,92,246,0.45)]
-                    ${activeId === item.id ? "text-white bg-white/5 scale-[1.05] shadow-[0_0_18px_rgba(139,92,246,0.45)]" : ""}`}
+                  onClick={(e) => scrollTo(e, item.id, item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  aria-haspopup={item.children ? "true" : undefined}
+                  className={`relative block py-4 text-[15px] transition-colors duration-200
+                    ${isActive ? "text-white" : "text-gray-300 hover:text-white"}`}
                 >
-                  <Icon
-                    size={18}
-                    className={`transition-all duration-300 ${activeId === item.id ? "text-white -rotate-6" : "text-gray-400 group-hover:text-white group-hover:-rotate-6"}`}
+                  {item.label}
+                  <span
+                    className={`absolute left-0 bottom-3 h-[2px] rounded-full bg-white
+                      transition-all duration-300
+                      ${isActive ? "w-full" : "w-0 group-hover:w-full group-hover:bg-white/40"}`}
                   />
-
-                  <span className="relative">
-                    {item.label}
-                    <span
-                      className={`absolute -bottom-1 left-0 h-[2px] w-0
-                        bg-gradient-to-r from-violet-500 to-blue-500
-                        transition-all duration-300
-                        ${activeId === item.id ? "w-full" : "group-hover:w-full"}`}
-                    />
-                  </span>
                 </a>
+
+                {/* Submenú */}
+                {item.children && (
+                  <div
+                    className="absolute left-1/2 top-full -translate-x-1/2 pt-2
+                      invisible opacity-0 translate-y-1
+                      group-hover:visible group-hover:opacity-100 group-hover:translate-y-0
+                      group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0
+                      transition-all duration-200"
+                  >
+                    <ul className="min-w-48 p-2 rounded-2xl bg-black/95 backdrop-blur-md border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                      {item.children.map((child) => (
+                        <li key={child.id}>
+                          <a
+                            href={`#${child.id}`}
+                            onClick={(e) => scrollTo(e, child.id, item.id)}
+                            className="block px-4 py-2.5 rounded-xl text-[15px] text-gray-300 hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap"
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             );
           })}
         </nav>
