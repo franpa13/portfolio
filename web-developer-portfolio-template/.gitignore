@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# marketing: generadores de imágenes y banners (solo uso local)
+/marketing/

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { Logo } from "./Logo";
 
 interface NavItem {
   id: string;
@@ -28,6 +30,27 @@ const NAV_ITEMS: NavItem[] = [
 export const Header = () => {
   const isScrollingRef = useRef(false);
   const [activeId, setActiveId] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  // Al cerrar el menú, las sub-secciones vuelven a quedar plegadas
+  useEffect(() => {
+    if (!menuOpen) setExpandedId(null);
+  }, [menuOpen]);
+
+  // Cerrar el menú mobile con Escape o al pasar a escritorio
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => desktop.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const sections = NAV_ITEMS
@@ -86,6 +109,7 @@ export const Header = () => {
     isScrollingRef.current = true;
     target.scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveId(sectionId);
+    setMenuOpen(false);
     (e.currentTarget as HTMLElement).blur();
     setTimeout(() => {
       isScrollingRef.current = false;
@@ -94,9 +118,31 @@ export const Header = () => {
   };
 
   return (
-    <header className="hidden lg:block fixed top-0 inset-x-0 z-50 px-4 sm:px-6 bg-black/80 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-6xl mx-auto">
-        <nav className="flex items-center justify-center gap-6">
+    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 bg-black/80 backdrop-blur-md border-b border-white/10">
+      {/* Logo y links alineados a los bordes del contenido (max-w-6xl) */}
+      <div className="max-w-6xl mx-auto h-14 lg:h-auto flex items-center justify-between">
+        <a
+          href="#hero"
+          onClick={(e) => scrollTo(e, "hero", "hero")}
+          aria-label="jujedev, ir al inicio"
+          className="flex items-center opacity-90 hover:opacity-100 transition-opacity"
+        >
+          <Logo size={30} />
+        </a>
+
+        {/* Botón hamburguesa (mobile) */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className="lg:hidden -mr-2 p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        <nav className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
 
@@ -147,6 +193,74 @@ export const Header = () => {
           })}
         </nav>
       </div>
+
+      {/* Menú mobile */}
+      <nav
+        id="mobile-menu"
+        aria-label="Navegación"
+        className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out
+          ${menuOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+      >
+        <ul className="max-w-6xl mx-auto py-3 border-t border-white/10">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+
+            return (
+              <li key={item.id}>
+                {item.children ? (
+                  // Con sub-secciones: funciona como acordeón
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId((id) => (id === item.id ? null : item.id))}
+                    aria-expanded={expandedId === item.id}
+                    aria-controls={`mobile-sub-${item.id}`}
+                    className={`w-full flex items-center gap-3 py-3 text-base transition-colors
+                      ${isActive ? "text-white" : "text-gray-300 hover:text-white"}`}
+                  >
+                    <span className={`h-4 w-[2px] rounded-full ${isActive ? "bg-white" : "bg-transparent"}`} />
+                    {item.label}
+                    <ChevronDown
+                      size={18}
+                      className={`ml-auto transition-transform duration-200 ${expandedId === item.id ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                ) : (
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => scrollTo(e, item.id, item.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center gap-3 py-3 text-base transition-colors
+                      ${isActive ? "text-white" : "text-gray-300 hover:text-white"}`}
+                  >
+                    <span className={`h-4 w-[2px] rounded-full ${isActive ? "bg-white" : "bg-transparent"}`} />
+                    {item.label}
+                  </a>
+                )}
+
+                {item.children && (
+                  <ul
+                    id={`mobile-sub-${item.id}`}
+                    className={`ml-[1.4rem] pl-4 border-l border-white/10 overflow-hidden transition-[max-height,opacity,margin] duration-300
+                      ${expandedId === item.id ? "max-h-64 opacity-100 mb-2" : "max-h-0 opacity-0 mb-0"}`}
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.id}>
+                        <a
+                          href={`#${child.id}`}
+                          onClick={(e) => scrollTo(e, child.id, item.id)}
+                          className="block py-2 text-[15px] text-gray-400 hover:text-white transition-colors"
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
   );
 };

@@ -7,6 +7,7 @@ import { AboutSection } from './components/AboutSection';
 import { GoToHero } from './layout/GoToHero';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 
 export default function WebDeveloperPortfolio() {
@@ -22,6 +23,7 @@ export default function WebDeveloperPortfolio() {
 				<ContactSection />
 				<Footer />
 			</GoToHero>
+			<WhatsAppButton />
 
 		</main>
 	);

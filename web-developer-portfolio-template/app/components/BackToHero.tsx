@@ -20,7 +20,7 @@ export const BackToHero = () => {
     return (
         <a
             href="#hero"
-            className="fixed bottom-6 right-3 lg:right-6 z-50 bg-gradient-to-r from-blue-500 to-purple-600 
+            className="fixed bottom-[4.75rem] right-3 lg:right-6 z-50 bg-gradient-to-r from-blue-500 to-purple-600 
                  text-white p-2  l:p-3 rounded-full shadow-lg hover:scale-110 transition-transform"
         >
             <ArrowUp className="w-6 h-6" />
