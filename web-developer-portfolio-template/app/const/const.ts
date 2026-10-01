@@ -2,6 +2,17 @@ import { ProjectProps } from "../components/ProjectCard";
 
 export const projects: ProjectProps[] = [
 	{
+		id: "gi-cakes",
+		title: "Gi Cakes",
+		description:
+			"Web para Gi Cakes, emprendimiento de repostería artesanal en Palpalá, Jujuy. Muestra el catálogo de tortas, una galería de trabajos y cómo hacer un pedido, con contacto directo por WhatsApp para que los clientes reserven su torta personalizada en pocos pasos.",
+		image: ["/gi-cakes/gicakes.png", "/gi-cakes/gicakes1.png"],
+		badge: "Proyecto Freelance",
+		privateCode: true,
+		stack: ["Next Js", "Tailwind CSS", "Lucide"],
+		hrefDeploy: "https://gi-cakes.vercel.app/",
+	},
+	{
 		id: "lizzu",
 		title: "Lizzu Multimarcas",
 		description:
