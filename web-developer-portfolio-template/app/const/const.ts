@@ -2,6 +2,23 @@ import { ProjectProps } from "../components/ProjectCard";
 
 export const projects: ProjectProps[] = [
 	{
+		id: "helpjuy",
+		title: "HelpJuy",
+		description:
+			"Ficha médica de emergencia con QR, pensada para Jujuy. Cada persona carga sus alergias, medicación, grupo sanguíneo y a quién llamar, y lleva el QR en la billetera, el casco o como fondo de pantalla del celular. Quien lo escanea ve la ficha sin instalar nada, llama al 107 con un toque y puede avisar a la familia con la ubicación aproximada. Los datos médicos van cifrados y cada persona elige qué se muestra. Full stack con TDD, hecho para la prehackathon de Jujuy.",
+		image: [
+			"/helpjuy/helpjuy1.png",
+			"/helpjuy/helpjuy2.png",
+			"/helpjuy/helpjuy3.png",
+			"/helpjuy/helpjuy4.png",
+			"/helpjuy/helpjuy5.png",
+		],
+		badge: "Proyecto Personal",
+		privateCode: true,
+		stack: ["Next Js", "Typescript", "Tailwind CSS", "Shadcn", "NestJS", "PostgreSQL", "Prisma", "Zod", "TDD", "Vitest", "Docker"],
+		hrefDeploy: "https://helpjuy.vercel.app/",
+	},
+	{
 		id: "gi-cakes",
 		title: "Gi Cakes",
 		description:

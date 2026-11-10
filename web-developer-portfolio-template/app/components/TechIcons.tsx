@@ -14,7 +14,9 @@ import {
     SiDocker,
     SiStorybook,
     SiTestinglibrary,
- 
+    SiNestjs,
+    SiPrisma,
+    SiVitest,
 } from "react-icons/si";
 
 import { TbBrandFramerMotion, TbBrandJavascript } from "react-icons/tb";
@@ -51,10 +53,13 @@ export const techIcons: Record<
     "Node": { icon: <SiNodedotjs />, color: "#8CC84B" },
     "Express": { icon: <SiExpress />, color: "#ffffff" },
     "PostgreSQL": { icon: <SiPostgresql />, color: "#336791" },
+    "NestJS": { icon: <SiNestjs />, color: "#E0234E" },
+    "Prisma": { icon: <SiPrisma />, color: "#ffffff" },
 
     // Otros
     "Docker": { icon: <SiDocker />, color: "#0db7ed" },
     "TDD": { icon: <SiTestinglibrary />, color: "#E11D48" },
+    "Vitest": { icon: <SiVitest />, color: "#6E9F18" },
     "Zod": { icon: <FcMindMap />, color: "#16A34A" },
 
 
