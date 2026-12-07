@@ -17,6 +17,7 @@ import {
     SiNestjs,
     SiPrisma,
     SiVitest,
+    SiTypeorm,
 } from "react-icons/si";
 
 import { TbBrandFramerMotion, TbBrandJavascript } from "react-icons/tb";
@@ -55,6 +56,7 @@ export const techIcons: Record<
     "PostgreSQL": { icon: <SiPostgresql />, color: "#336791" },
     "NestJS": { icon: <SiNestjs />, color: "#E0234E" },
     "Prisma": { icon: <SiPrisma />, color: "#ffffff" },
+    "TypeORM": { icon: <SiTypeorm />, color: "#FE0803" },
 
     // Otros
     "Docker": { icon: <SiDocker />, color: "#0db7ed" },

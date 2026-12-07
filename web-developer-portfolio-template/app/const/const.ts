@@ -2,6 +2,22 @@ import { ProjectProps } from "../components/ProjectCard";
 
 export const projects: ProjectProps[] = [
 	{
+		id: "arte-creativo",
+		title: "Arte Creativo B&B",
+		description:
+			"Sistema de gestión para un estudio de fotografía escolar y souvenirs de El Carmen, Jujuy. Los vendedores cargan los pedidos de cada sala desde el celular, el equipo sigue cada pedido por etapas (venta, sesión de fotos, diseño, impresión, armado y entrega) y anota el número de foto de cada alumno durante la sesión. Incluye un resumen del año con lo vendido, usuarios con roles y un portal donde maestras y familias entran con un código de la sala y su DNI, sin usuario ni contraseña. Lo hago solo, de punta a punta, con TDD en la lógica crítica. En desarrollo: todavía no está publicado.",
+		image: [
+			"/arte-creativo/arte1.png",
+			"/arte-creativo/arte2.png",
+			"/arte-creativo/arte3.png",
+			"/arte-creativo/arte4.png",
+			"/arte-creativo/arte5.png",
+		],
+		badge: "Proyecto Freelance",
+		privateCode: true,
+		stack: ["Next Js", "Typescript", "Tailwind CSS", "Shadcn", "Framer Motion", "NestJS", "TypeORM", "PostgreSQL", "Zod", "TDD", "Vitest", "Docker"],
+	},
+	{
 		id: "helpjuy",
 		title: "HelpJuy",
 		description:
