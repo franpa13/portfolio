@@ -31,7 +31,7 @@ export const projects: ProjectProps[] = [
 		badge: "Proyecto Empresarial",
 		privateCode: true,
 		stack: ["React", "Typescript", "Tailwind CSS", "Shadcn", "Node Js", "Express", "Sequelize", "MySQL", "Railway"],
-		hrefDeploy: "https://web-production-716fe80e.up.railway.app/",
+		hrefDeploy: "https://www.sicura.com.ar/",
 	},
 	{
 		id: "helpjuy",
