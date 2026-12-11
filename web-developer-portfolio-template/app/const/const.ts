@@ -18,6 +18,22 @@ export const projects: ProjectProps[] = [
 		stack: ["Next Js", "Typescript", "Tailwind CSS", "Shadcn", "Framer Motion", "NestJS", "TypeORM", "PostgreSQL", "Zod", "TDD", "Vitest", "Docker"],
 	},
 	{
+		id: "sicura",
+		title: "SICURA",
+		description:
+			"E-commerce y panel de gestión para una empresa de seguridad privada: sitio público, catálogo de kits y cámaras, planes de monitoreo ADT, cotizador para empresas y un back office donde el equipo administra productos, promociones, pedidos y cotizaciones. Participé como tutor técnico y Product Owner, no como desarrollador: fue un voluntariado de 3 meses en las Prácticas IT del Programa de Becas y Oportunidades de Formación de CILSA, acompañando a un equipo de tres desarrolladores en su primer proyecto real. Armé el tablero en Jira y escribí los objetivos de los 3 sprints desde lo que el usuario podía hacer al terminar cada uno, definí el alcance y revisé las 38 pull requests que entraron al proyecto. La decisión de producto que más defendí fue publicar sin carrito: el circuito de pago estaba a medias, así que cada producto deriva a WhatsApp hasta que esté terminado. Desplegado en Railway y entregado al cliente.",
+		image: [
+			"/sicura/sicura1.png",
+			"/sicura/sicura2.png",
+			"/sicura/sicura3.png",
+			"/sicura/sicura4.png",
+		],
+		badge: "Proyecto Empresarial",
+		privateCode: true,
+		stack: ["React", "Typescript", "Tailwind CSS", "Shadcn", "Node Js", "Express", "Sequelize", "MySQL", "Railway"],
+		hrefDeploy: "https://web-production-716fe80e.up.railway.app/",
+	},
+	{
 		id: "helpjuy",
 		title: "HelpJuy",
 		description:
