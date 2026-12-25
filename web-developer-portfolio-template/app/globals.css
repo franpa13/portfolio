@@ -2,105 +2,259 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-	background-color: #000;
-}
-* {
-  cursor: none !important;
-}
-.grid-background {
-	background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-	background-size: 32px 32px;
-	transform: perspective(500px) rotateX(60deg);
-	transform-origin: top;
-}
-
-.grid-overlay {
-	position: absolute;
-	inset: -100% 0 0 0;
-	background: linear-gradient(to bottom, transparent 0%, rgba(13, 17, 23, 0.5) 40%, #0d1117 100%);
-}
-.perspective {
-  perspective: 900px;
-}
-@keyframes gradient-x {
-  0%, 100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-}
-
-.animate-gradient-x {
-  background-size: 200% auto;
-  animation: gradient-x 4s ease infinite;
-}
-
-@keyframes float {
-	0% {
-		transform: translateY(0px) rotate(0deg);
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+		color-scheme: dark;
 	}
 
-	50% {
-		transform: translateY(-20px) rotate(10deg);
+	body {
+		@apply bg-ink text-gray-300 antialiased;
 	}
 
-	100% {
-		transform: translateY(0px) rotate(0deg);
+	h1,
+	h2,
+	h3 {
+		@apply text-white tracking-tight;
+		text-wrap: balance;
+	}
+
+	:focus-visible {
+		outline: 2px solid #60a5fa;
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
 	}
 }
 
-.animate-float {
-	animation: float 6s ease-in-out infinite;
+@layer components {
+	.wrap {
+		@apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+	}
+
+	.section {
+		@apply py-20 sm:py-28;
+	}
+
+	.btn {
+		@apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 text-center font-semibold transition-colors;
+	}
+
+	.btn-primary {
+		@apply btn relative overflow-hidden bg-gradient-to-r from-brand to-violet-600 text-white shadow-lg shadow-blue-900/30;
+	}
+
+	/* Reflejo que cruza el botón al pasar el mouse */
+	.btn-primary::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+		transform: translateX(-100%);
+	}
+
+	.btn-primary:hover::after {
+		transform: translateX(100%);
+		transition: transform 0.7s ease;
+	}
+
+	/* Doble marco para tarjetas y capturas */
+	.frame {
+		@apply rounded-2xl border border-line bg-panel p-2 transition-colors duration-300 hover:border-brand-light/60;
+	}
+
+	.spotlight {
+		position: relative;
+	}
+
+	.spotlight::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.3s;
+		background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), rgba(96, 165, 250, 0.16), transparent 70%);
+	}
+
+	.spotlight:hover::after {
+		opacity: 1;
+	}
+
+	.glow {
+		@apply pointer-events-none absolute rounded-full blur-3xl;
+		background: radial-gradient(closest-side at 35% 50%, rgba(37, 99, 235, 0.55), transparent), radial-gradient(closest-side at 65% 50%, rgba(168, 85, 247, 0.45), transparent);
+	}
+
+	.wave-mask {
+		mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
+	}
+
+	.marquee {
+		display: flex;
+		overflow: hidden;
+		mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+	}
+
+	.marquee-group {
+		display: flex;
+		flex-shrink: 0;
+		gap: 1.25rem;
+		padding-right: 1.25rem;
+		animation: marquee 48s linear infinite;
+	}
+
+	.marquee:hover .marquee-group,
+	.marquee:focus-within .marquee-group {
+		animation-play-state: paused;
+	}
+
+	.btn-secondary {
+		@apply btn border border-gray-600 text-white hover:border-gray-400 hover:bg-raised;
+	}
+
+	.link {
+		@apply font-medium text-brand-light underline decoration-brand-light/40 underline-offset-4 hover:decoration-brand-light;
+	}
+
+	.field {
+		@apply mt-2 w-full rounded-lg border border-gray-600 bg-panel px-4 py-3 text-white placeholder:text-gray-500 focus:border-brand-light focus:outline-none focus:ring-1 focus:ring-brand-light;
+	}
+
+	.article {
+		@apply text-lg leading-relaxed;
+	}
+
+	.article > * + * {
+		@apply mt-5;
+	}
+
+	.article h2 {
+		@apply mt-12 text-2xl font-bold sm:text-3xl;
+	}
+
+	.article ul,
+	.article ol {
+		@apply space-y-2 pl-6;
+	}
+
+	.article ul {
+		list-style: disc;
+	}
+
+	.article ol {
+		list-style: decimal;
+	}
+
+	.article li::marker {
+		@apply text-brand-light;
+	}
+
+	.article strong {
+		@apply font-semibold text-white;
+	}
+
+	.article a {
+		@apply link;
+	}
+}
+
+.rise {
+	animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation-delay: var(--delay, 0s);
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(40px);
+	}
 }
 
 @keyframes marquee {
-	from {
-		transform: translateX(0);
-	}
-
 	to {
-		transform: translateX(-50%);
+		transform: translateX(-100%);
 	}
 }
 
-.animate-marquee {
-	animation: marquee 30s linear infinite;
+.spin-slow {
+	animation: spin 18s linear infinite;
 }
 
-.animate-marquee:hover {
-	animation-play-state: paused;
+.glow-drift {
+	animation: glow-drift 9s ease-in-out infinite alternate;
 }
 
-.mask-fade-x {
-	-webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-	mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-
-@media (min-width: 768px) {
-	.md\:mask-fade-r {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 70%, transparent);
-		mask-image: linear-gradient(to right, transparent, #000 8%, #000 70%, transparent);
+/* translate es independiente de transform, que ya usa Tailwind para centrar */
+@keyframes glow-drift {
+	from {
+		translate: -45% 0;
+	}
+	to {
+		translate: 45% 0;
 	}
 }
 
-.animate-pulse-slow {
-	animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.gradient-pan {
+	background-size: 200% 100%;
+	animation: gradient-pan 10s ease-in-out infinite alternate;
 }
 
-@keyframes pulse {
-
-	0%,
-	100% {
-		opacity: 0.1;
+@keyframes gradient-pan {
+	to {
+		background-position: 100% 0;
 	}
+}
 
+details[open] > p {
+	animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-blink {
+	animation: cursor-blink 1.2s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
 	50% {
-		opacity: 0.3;
+		opacity: 0;
 	}
 }
 
-html {
-	scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.cursor-blink,
+	.rise,
+	.spin-slow,
+	.glow-drift,
+	.gradient-pan,
+	.marquee-group,
+	details[open] > p {
+		animation: none;
+	}
+
+	/* Sin movimiento, los logos se muestran una sola vez y en varias filas */
+	.marquee {
+		mask-image: none;
+	}
+
+	.marquee-group {
+		flex-shrink: 1;
+		flex-wrap: wrap;
+		justify-content: center;
+		width: 100%;
+		padding: 0 1rem;
+	}
+
+	.marquee-group[aria-hidden],
+	.marquee-copy {
+		display: none;
+	}
 }

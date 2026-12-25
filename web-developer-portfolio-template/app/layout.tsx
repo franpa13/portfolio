@@ -1,105 +1,53 @@
-import type { Metadata } from 'next';
-import { Inter, Geist_Mono } from 'next/font/google';
-import './globals.css';
-import { CursorCanvas } from './components/CursorCanvas';
-import { BackgroundCanvas } from './components/Canvas';
+import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Inter } from "next/font/google";
+import "./globals.css";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { MotionProvider } from "./components/motion";
+import { WhatsAppButton } from "./components/WhatsAppButton";
+import { pageMeta, SITE_URL, SOCIALS } from "./lib/site";
 
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-
-const inter = Inter({
-	variable: '--font-inter',
-	subsets: ['latin'],
-	display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
-	subsets: ['latin'],
-});
+const title = "jujedev | Sistemas y webs a medida para pymes";
+const description = "Sistemas de gestión, tiendas online, sitios web y automatización para pymes. Desde Jujuy para toda Argentina. Primera reunión sin costo.";
 
 export const metadata: Metadata = {
-
-	icons: {
-		icon: 'https://images.icon-icons.com/2018/PNG/512/code_html_link_share_icon_123633.png',
-		shortcut: 'https://images.icon-icons.com/2018/PNG/512/code_html_link_share_icon_123633.png',
-		apple: 'https://images.icon-icons.com/2018/PNG/512/code_html_link_share_icon_123633.png',
-	},
-
-	title: 'Francisco Javier Paredes | Frontend Developer en Argentina',
-	description:
-		"Portfolio de Francisco Javier Paredes, Desarrollador Frontend de Argentina especializado en React, Next.js y tecnologías web modernas. Creo experiencias digitales rápidas, receptivas y fáciles de usar desde Jujuy para el mundo.",
-	keywords: [
-		'Francisco Javier Paredes',
-		'Frontend Developer Argentina',
-		'Desarrollador Web Argentina',
-		'React Developer',
-		'Next.js Developer',
-		'JavaScript',
-		'TypeScript',
-		'UI/UX',
-		'Diseño Web Responsivo',
-		'Optimización de Performance',
-		'SEO',
-		'Accesibilidad Web',
-		'Desarrollo Web Moderno',
-		'Progressive Web Apps',
-		'Web Jujuy',
-		'Portfolio',
-	],
-	authors: [{ name: 'Francisco Javier Paredes' }],
-	creator: 'Francisco Javier Paredes',
-	publisher: 'Francisco Javier Paredes',
-	openGraph: {
-		title: 'Francisco Javier Paredes | Portfolio Frontend Developer en Argentina',
-		description: 'Explora mi portfolio y proyectos.',
-		url: 'https://franciscoparedes.vercel.app/',
-		siteName: 'Francisco Javier Paredes Portfolio',
-		images: [
-
-			{
-				url: 'https://cdn.icon-icons.com/icons2/2018/PNG/512/code_html_link_share_icon_123633.png',
-				width: 1200,
-				height: 630,
-				alt: 'Portfolio Francisco Javier Paredes',
-			},
-		],
-		locale: 'es_AR',
-		type: 'website',
-
-		videos: [
-			{
-				url: 'https://www.tiktok.com/@jujedev',
-				type: 'text/html',
-			},
-		],
-	},
-
-	robots: {
-		index: true,
-		follow: true,
-		googleBot: {
-			index: true,
-			follow: true,
-			'max-video-preview': -1,
-			'max-image-preview': 'large',
-			'max-snippet': -1,
-		},
-	},
-
+	...pageMeta({ title, description, path: "/" }),
+	metadataBase: new URL(SITE_URL),
+	title: { default: title, template: "%s | jujedev" },
 };
 
-export default function RootLayout({
-	children,
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#010206" };
+
+const business = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	name: "jujedev",
+	url: SITE_URL,
+	description,
+	image: `${SITE_URL}/og.png`,
+	telephone: "+5493883330889",
+	areaServed: "Argentina",
+	address: { "@type": "PostalAddress", addressLocality: "Palpalá", addressRegion: "Jujuy", addressCountry: "AR" },
+	founder: { "@type": "Person", name: "Francisco Paredes" },
+	sameAs: [SOCIALS.instagram, SOCIALS.tiktok],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="es">
-			<body className={`${inter.variable} ${inter.className} ${geistMono.variable} antialiased`}>
-				<BackgroundCanvas />
-				<CursorCanvas></CursorCanvas>
-				{children}
-				
+		<html lang="es-AR" className={`${inter.variable} ${geistMono.variable}`}>
+			<body className="font-sans">
+				<a href="#contenido" className="sr-only z-[60] rounded bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+					Ir al contenido
+				</a>
+				<Header />
+				<noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>
+				<MotionProvider><main id="contenido" className="overflow-x-clip">{children}</main></MotionProvider>
+				<Footer />
+				<WhatsAppButton />
+				<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
 			</body>
 		</html>
 	);

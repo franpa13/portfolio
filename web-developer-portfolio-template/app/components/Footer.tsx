@@ -1,18 +1,86 @@
-export const Footer = () => {
-	return (
-		<footer className="border-t border-gray-800 py-8 px-4 sm:px-6">
-			<div className="max-w-6xl mx-auto text-center">
-				<div className="flex items-center justify-center gap-1 md:gap-2 mb-2">
-					<span className="text-gray-400">✨</span>
-					<p className="text-gray-400 font-semibold text-xs md:text-sm">
-						Hecho con pasión, mate 🧉 y muchas líneas de código
-					</p>
-					<span className="text-gray-400">💻</span>
-				</div>
-				<p className="text-gray-500 text-xs">
-					Francisco Paredes • {new Date().getFullYear()}
-				</p>
+import Link from "next/link";
+import { SiInstagram, SiTiktok } from "@icons-pack/react-simple-icons";
+import { Linkedin } from "lucide-react";
+import { services } from "../content/services";
+import { CONTACT_EMAIL, whatsappLink } from "../lib/contact";
+import { SOCIALS } from "../lib/site";
+import { Logo } from "./Logo";
+
+const PAGES = [
+	["/casos", "Casos"],
+	["/planes", "Planes"],
+	["/nosotros", "Nosotros"],
+	["/blog", "Blog"],
+	["/contacto", "Contacto"],
+];
+
+const NETWORKS = [
+	{ href: SOCIALS.instagram, label: "Instagram", Icon: SiInstagram },
+	{ href: SOCIALS.tiktok, label: "TikTok", Icon: SiTiktok },
+	{ href: SOCIALS.linkedin, label: "LinkedIn", Icon: Linkedin },
+];
+
+const item = "inline-block py-1.5 text-gray-400 transition-colors hover:text-white";
+
+export const Footer = () => (
+	<footer className="border-t border-line bg-panel">
+		<div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
+			<div>
+				<Logo size={36} />
+				<p className="mt-4 max-w-xs text-gray-400">Sistemas y webs a medida para pymes, desde Jujuy para toda Argentina.</p>
+				<ul className="-ml-3 mt-4 flex">
+					{NETWORKS.map(({ href, label, Icon }) => (
+						<li key={label}>
+							<a
+								href={href}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={label}
+								className="flex h-11 w-11 items-center justify-center text-gray-400 transition-colors hover:text-white"
+							>
+								<Icon size={20} aria-hidden="true" />
+							</a>
+						</li>
+					))}
+				</ul>
 			</div>
-		</footer>
-	);
-};
+
+			<nav aria-label="Servicios">
+				<p className="font-semibold text-white">Servicios</p>
+				<ul className="mt-3">
+					{services.map((s) => (
+						<li key={s.slug}>
+							<Link href={`/servicios/${s.slug}`} className={item}>{s.name}</Link>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<nav aria-label="Páginas">
+				<p className="font-semibold text-white">jujedev</p>
+				<ul className="mt-3">
+					{PAGES.map(([href, label]) => (
+						<li key={href}>
+							<Link href={href} className={item}>{label}</Link>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<div>
+				<p className="font-semibold text-white">Contacto</p>
+				<ul className="mt-3">
+					<li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={item}>WhatsApp</a></li>
+					<li><a href={`mailto:${CONTACT_EMAIL}`} className={item}>{CONTACT_EMAIL}</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div className="border-t border-line">
+			<div className="wrap flex flex-col gap-2 py-6 pr-24 text-sm text-gray-400 sm:flex-row sm:justify-between">
+				<p>© {new Date().getFullYear()} jujedev</p>
+				<Link href="/francisco" className="hover:text-white">CV de Francisco Paredes</Link>
+			</div>
+		</div>
+	</footer>
+);
