@@ -10,7 +10,7 @@ export const Problems = () => (
 	<section className="wrap section grid gap-6 lg:gap-8 lg:grid-cols-12">
 		<div className="lg:col-span-5">
 			<div className="lg:sticky lg:top-32">
-				<Heading muted="Tiene solución." text="Son los problemas que más frenan a una empresa cuando empieza a crecer.">¿Te suena?</Heading>
+				<Heading muted="con software a medida." text="Si algo de esto pasa en tu empresa, lo solucionamos con una herramienta hecha para tu forma de trabajar.">Problemas que resolvemos</Heading>
 			</div>
 		</div>
 		<ul className="divide-y divide-line border-y border-line lg:col-span-7">

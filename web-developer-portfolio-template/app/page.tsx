@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ContactBlock } from "./components/ContactBlock";
+import { FounderPhoto } from "./components/FounderPhoto";
 import { FaqList } from "./components/FaqList";
 import { Heading } from "./components/Heading";
 import { Hero } from "./components/Hero";
@@ -50,8 +50,7 @@ export default function Home() {
 			<section className="border-y border-line bg-panel/60">
 				<div className="wrap grid grid-cols-[7rem_1fr] items-center gap-5 pt-7 sm:grid-cols-[12rem_1fr] sm:gap-8 md:grid-cols-[14rem_1fr] md:gap-12 md:py-0">
 					<Reveal from="scale" className="relative mx-auto w-28 self-end sm:w-48 md:w-full md:pt-10">
-						<div aria-hidden="true" className="glow inset-x-0 bottom-0 h-56" />
-						<Image src="/me_black.png" alt="Francisco Paredes" width={1283} height={1226} sizes="288px" className="relative w-full" />
+						<FounderPhoto alt="Francisco Paredes" sizes="288px" />
 						<RotatingBadge className="absolute -right-4 top-2 hidden sm:flex" />
 					</Reveal>
 					<Reveal from="right" className="pb-7 md:py-14">
