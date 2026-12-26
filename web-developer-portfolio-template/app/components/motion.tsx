@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { domAnimation, LazyMotion, MotionConfig, useInView, useScroll, useTransform } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig, useInView, useScroll } from "motion/react";
 import * as m from "motion/react-m";
 
 const COUNT_MS = 1600;
@@ -87,30 +87,9 @@ export const Counter = ({ value, prefix = "" }: { value: number; prefix?: string
 	);
 };
 
-// La captura arranca inclinada y se endereza a medida que se baja.
-export const TiltScreen = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
-	const { scrollY } = useScroll();
-	const rotateX = useTransform(scrollY, [0, 420], [22, 0]);
-	const scale = useTransform(scrollY, [0, 420], [0.94, 1]);
-	return (
-		<div className="[perspective:1400px]">
-			<m.div style={{ rotateX, scale }} className={`origin-top motion-reduce:!transform-none ${className}`}>
-				{children}
-			</m.div>
-		</div>
-	);
-};
-
-// La imagen se desplaza más lento que la página dentro de su marco.
-export const Parallax = ({ children }: { children: React.ReactNode }) => {
-	const ref = useRef<HTMLDivElement>(null);
-	const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-	const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
-	return (
-		<div ref={ref} className="relative aspect-[16/10] overflow-hidden rounded-xl">
-			<m.div style={{ y }} className="absolute inset-x-0 -top-[6%] h-[112%] motion-reduce:!transform-none">{children}</m.div>
-		</div>
-	);
+export const ScrollProgress = () => {
+	const { scrollYProgress } = useScroll();
+	return <m.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[55] h-[3px] origin-left bg-gradient-to-r from-brand-light to-accent" />;
 };
 
 // Luz que sigue al mouse sobre las tarjetas.

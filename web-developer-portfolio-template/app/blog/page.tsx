@@ -7,21 +7,21 @@ import { pageMeta } from "../lib/site";
 
 export const metadata = pageMeta({
 	title: "Blog",
-	description: "Guías en lenguaje simple para dueños y encargados de pymes que quieren ordenar su empresa con tecnología.",
+	description: "Guías en lenguaje simple para dueños y encargados de empresas que quieren ordenar su trabajo con tecnología.",
 	path: "/blog",
 });
 
 export default function BlogPage() {
 	return (
 		<>
-			<PageHeader muted="explicada sin vueltas." text="Guías para dueños y encargados de pymes que quieren tomar mejores decisiones.">
+			<PageHeader muted="explicada sin vueltas." text="Guías para dueños y encargados de empresas que quieren tomar mejores decisiones.">
 				Tecnología para tu empresa,
 			</PageHeader>
 			<ul className="wrap mb-24 divide-y divide-line">
 				{posts.map((p) => (
-					<li key={p.slug} className="group relative flex items-center justify-between gap-6 py-9">
+					<li key={p.slug} className="group relative flex items-center justify-between gap-6 py-6">
 						<div>
-							<h2 className="max-w-3xl text-2xl font-bold sm:text-3xl">
+							<h2 className="max-w-3xl text-xl font-bold sm:text-2xl">
 								<Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">{p.title}</Link>
 							</h2>
 							<p className="mt-3 max-w-2xl leading-relaxed">{p.summary}</p>

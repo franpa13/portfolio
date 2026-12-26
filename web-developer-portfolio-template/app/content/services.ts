@@ -1,6 +1,8 @@
 export interface Service {
 	slug: string;
 	name: string;
+	short: string;
+	hint: string;
 	summary: string;
 	headline: string;
 	headlineMuted: string;
@@ -16,6 +18,8 @@ export const services: Service[] = [
 	{
 		slug: "sistemas-de-gestion",
 		name: "Sistemas de gestión",
+		short: "Sistemas de gestión",
+		hint: "Stock, ventas y pedidos en un solo lugar",
 		summary: "Stock, ventas, pedidos y reportes en un panel hecho para tu forma de trabajar.",
 		headline: "Tu empresa creció.",
 		headlineMuted: "Las planillas no.",
@@ -44,6 +48,8 @@ export const services: Service[] = [
 	{
 		slug: "tiendas-online",
 		name: "Tiendas online",
+		short: "Tiendas online",
+		hint: "Tus productos a la venta las 24 horas",
 		summary: "Catálogo, pedidos y administración para vender sin depender de mensajes sueltos.",
 		headline: "Vendé con un catálogo",
 		headlineMuted: "que tu equipo puede administrar.",
@@ -72,6 +78,8 @@ export const services: Service[] = [
 	{
 		slug: "sitios-web",
 		name: "Sitios web",
+		short: "Sitios web",
+		hint: "Que te encuentren y te escriban",
 		summary: "Una web rápida y clara que explica lo que hacés y trae consultas.",
 		headline: "Que te encuentren, entiendan qué hacés",
 		headlineMuted: "y te escriban.",
@@ -100,6 +108,8 @@ export const services: Service[] = [
 	{
 		slug: "automatizacion",
 		name: "Automatización de procesos",
+		short: "Automatización",
+		hint: "Menos tareas repetitivas para tu equipo",
 		summary: "Menos tareas manuales, más tiempo para vender.",
 		headline: "Lo que tu equipo repite todos los días",
 		headlineMuted: "puede hacerse solo.",

@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 
 export const NAV = [
 	{ href: "/servicios", label: "Servicios" },
-	{ href: "/casos", label: "Casos" },
+	{ href: "/casos", label: "Proyectos" },
 	{ href: "/planes", label: "Planes" },
 	{ href: "/nosotros", label: "Nosotros" },
 	{ href: "/blog", label: "Blog" },
@@ -45,17 +45,17 @@ export const Header = () => {
 
 	return (
 		<header className="sticky top-0 z-50 border-b border-line/70 bg-ink/90 backdrop-blur">
-			<div className="wrap flex h-16 items-center justify-between gap-3">
+			<div className="wrap flex h-14 sm:h-16 items-center justify-between gap-3">
 				<Link href="/" aria-label="jujedev, ir al inicio" className="flex items-center">
-					<Logo size={32} />
+					<Logo size={30} />
 				</Link>
 
 				<nav aria-label="Principal" className="hidden lg:block">
-					<ul className="flex items-center gap-8">{links("py-2 text-[15px] font-medium")}</ul>
+					<ul className="flex items-center gap-8">{links("nav-link py-2 text-[15px] font-medium")}</ul>
 				</nav>
 
 				<div className="flex items-center gap-1">
-					<Link href="/contacto" className="btn-primary !min-h-10 whitespace-nowrap !px-4 !py-2 text-sm">
+					<Link href="/contacto" className="btn-primary !min-h-[40px] whitespace-nowrap !px-3.5 !py-2 !text-sm sm:!px-4">
 						Agendar reunión
 					</Link>
 					<button
@@ -64,7 +64,7 @@ export const Header = () => {
 						aria-expanded={open}
 						aria-controls="menu-movil"
 						aria-label={open ? "Cerrar menú" : "Abrir menú"}
-						className="flex h-11 w-11 items-center justify-center text-white lg:hidden"
+						className="flex h-[44px] w-[44px] items-center justify-center text-white lg:hidden"
 					>
 						{open ? <X size={24} /> : <Menu size={24} />}
 					</button>
@@ -72,7 +72,7 @@ export const Header = () => {
 			</div>
 
 			<nav id="menu-movil" aria-label="Menú" hidden={!open} className="border-t border-line bg-ink lg:hidden">
-				<ul className="wrap py-3">{links("block py-3 text-lg font-medium")}</ul>
+				<ul className="wrap py-3">{links("block py-2.5 text-base font-medium")}</ul>
 			</nav>
 		</header>
 	);

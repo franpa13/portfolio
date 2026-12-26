@@ -17,7 +17,7 @@ export const WhatsAppButton = () => (
 		target="_blank"
 		rel="noopener noreferrer"
 		aria-label="Escribinos por WhatsApp"
-		className="fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#06210f] shadow-lg shadow-black/40 transition-transform hover:scale-105 sm:right-6"
+		className="wa-pulse fixed bottom-5 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#06210f] shadow-lg shadow-black/40 transition-transform hover:scale-105 sm:right-6"
 	>
 		<SiWhatsapp size={26} aria-hidden="true" />
 	</a>

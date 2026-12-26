@@ -1,32 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardList, Globe, ShoppingCart, Workflow } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { services } from "../content/services";
+import { SERVICE_ICONS } from "./icons";
+import { IconTile } from "./IconTile";
 import { Reveal, Spotlight } from "./motion";
 
-const ICONS: Record<string, typeof Globe> = {
-	"sistemas-de-gestion": ClipboardList,
-	"tiendas-online": ShoppingCart,
-	"sitios-web": Globe,
-	automatizacion: Workflow,
-};
-
 export const ServiceList = () => (
-	<ul className="grid gap-5 md:grid-cols-2">
+	<ul className="grid gap-3 md:grid-cols-2 md:gap-5">
 		{services.map((s, i) => {
-			const Icon = ICONS[s.slug];
+			const Icon = SERVICE_ICONS[s.slug];
 			return (
 				<Reveal as="li" key={s.slug} from={i % 2 ? "right" : "left"} delay={(i % 2) * 0.1} className="h-full">
 					<Spotlight className="frame group h-full">
-						<Link href={`/servicios/${s.slug}`} className="relative flex h-full flex-col overflow-hidden rounded-xl bg-raised p-7 sm:p-9">
-							<span aria-hidden="true" className="absolute right-4 top-2 font-mono text-[7rem] font-bold leading-none text-white/[0.06] transition-colors duration-500 group-hover:text-brand-light/15">
+						<Link href={`/servicios/${s.slug}`} className="relative grid h-full grid-cols-[auto_1fr] gap-x-4 overflow-hidden rounded-xl bg-raised p-4 sm:flex sm:flex-col sm:p-6">
+							<span aria-hidden="true" className="absolute right-4 top-2 hidden font-mono text-[4.5rem] font-bold leading-none text-white/[0.06] transition-colors duration-500 group-hover:text-brand-light/15 sm:block">
 								{i + 1}
 							</span>
-							<span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-violet-600 text-white transition-transform duration-500 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
-								<Icon size={30} strokeWidth={1.75} aria-hidden="true" />
-							</span>
-							<span className="mt-7 block text-2xl font-bold tracking-tight text-white sm:text-3xl">{s.name}</span>
-							<span className="mb-7 mt-3 block text-lg leading-relaxed text-gray-300">{s.summary}</span>
-							<span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-light">
+							<IconTile className="row-span-3 h-10 w-10 sm:h-12 sm:w-12"><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></IconTile>
+							<span className="block text-lg sm:mt-5 font-bold tracking-tight text-white sm:text-2xl">{s.name}</span>
+							<span className="mb-2 mt-1 block text-[0.95rem] sm:mb-5 sm:mt-3 sm:text-base leading-relaxed text-gray-300">{s.summary}</span>
+							<span className="col-start-2 mt-auto inline-flex items-center gap-2 text-[0.95rem] font-semibold sm:text-base text-brand-light">
 								Ver servicio <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1.5" />
 							</span>
 						</Link>

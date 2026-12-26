@@ -7,7 +7,7 @@ const get = (path) => fetch(base + path, { redirect: "manual" });
 
 const sitemap = await (await get("/sitemap.xml")).text();
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-check(paths.length === 23, `sitemap: se esperaban 23 páginas y hay ${paths.length}`);
+check(paths.length === 24, `sitemap: se esperaban 24 páginas y hay ${paths.length}`);
 
 const titles = new Map();
 const links = new Set();

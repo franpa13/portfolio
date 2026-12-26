@@ -35,11 +35,11 @@ export default async function PostPage({ params }: Props) {
 
 	return (
 		<>
-			<article className="mx-auto max-w-3xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
+			<article className="mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
 				<Link href="/blog" className="inline-flex items-center gap-2 py-2 text-gray-400 hover:text-white">
 					<ArrowLeft size={18} aria-hidden="true" /> Todos los artículos
 				</Link>
-				<h1 className="mt-8 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{post.title}</h1>
+				<h1 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-4xl">{post.title}</h1>
 				<p className="mb-12 mt-5 text-gray-400">Por Francisco Paredes, de jujedev</p>
 				<div className="article"><Content /></div>
 			</article>

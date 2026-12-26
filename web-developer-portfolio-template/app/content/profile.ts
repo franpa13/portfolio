@@ -1,8 +1,17 @@
 export const experience = [
 	{
+		role: "Web Developer",
+		company: "Freelance",
+		date: "2023 – Actualidad",
+		place: "Remoto",
+		text: "Proyectos propios de punta a punta para clientes independientes, como Progressus Gym, Nortec y Mendoza News.",
+		points: ["Plataformas con varios tipos de usuario", "Sistemas de stock, ventas y compras", "Trato directo con cada cliente"],
+		stack: "React, Next.js, Tailwind CSS, Zustand, Material UI",
+	},
+	{
 		role: "Frontend Web Developer",
 		company: "Corralón El Mercado",
-		date: "Ene 2026 – Actualidad",
+		date: "2026",
 		place: "Jujuy, híbrido",
 		text: "Interfaces web escalables para sistemas de gestión.",
 		points: ["Manejo de datos con React Query y Axios", "Validación de formularios con Zod", "Componentes reutilizables con shadcn/ui"],
@@ -16,15 +25,6 @@ export const experience = [
 		text: "Frontend de una plataforma de intercambio de criptomonedas, con pantallas para administración y usuarios.",
 		points: ["Buenas prácticas de seguridad en el frontend", "Componentes escalables a partir de Figma", "Integración de APIs junto a backend y diseño"],
 		stack: "Next.js, TypeScript, Tailwind CSS",
-	},
-	{
-		role: "Web Developer",
-		company: "Freelance",
-		date: "2023 – Actualidad",
-		place: "Remoto",
-		text: "Proyectos propios de punta a punta para clientes independientes, como Progressus Gym, Nortec y Mendoza News.",
-		points: ["Plataformas con varios tipos de usuario", "Sistemas de stock, ventas y compras", "Trato directo con cada cliente"],
-		stack: "React, Next.js, Tailwind CSS, Zustand, Material UI",
 	},
 	{
 		role: "Frontend Developer",

@@ -4,7 +4,7 @@ export const faqs = [
 	{ q: "¿Puedo empezar con algo chico?", a: "Sí. Conviene empezar por el problema más urgente y sumar módulos después." },
 	{ q: "¿Pueden pasar los datos de mis planillas?", a: "Sí. Antes revisamos en qué estado están y lo incluimos en la propuesta." },
 	{ q: "¿Qué pasa después de publicar?", a: "Capacitamos a tu equipo y podés contratar mantenimiento mensual." },
-	{ q: "¿Trabajan fuera de Jujuy?", a: "Sí, de forma remota con toda Argentina." },
+	{ q: "¿Trabajan con empresas de otras ciudades o países?", a: "Sí. Trabajamos en remoto, con reuniones por videollamada y avances que podés ver desde donde estés." },
 ];
 
 export const steps = [
@@ -15,9 +15,10 @@ export const steps = [
 ];
 
 export const problems = [
-	{ title: "Cada área tiene su propia planilla.", text: "Y ninguna coincide del todo con las demás." },
-	{ title: "Los pedidos se pierden entre chats de WhatsApp.", text: "Y el cliente se entera antes que vos." },
-	{ title: "Para saber cuánto vendiste, tenés que preguntarle a alguien.", text: "Y esperar a que lo arme." },
+	{ title: "Cada área tiene su propia planilla y ninguna coincide.", solution: "Un sistema con todos los datos en un solo lugar", href: "/servicios/sistemas-de-gestion" },
+	{ title: "Los pedidos se pierden entre chats de WhatsApp.", solution: "Una tienda online que registra cada pedido", href: "/servicios/tiendas-online" },
+	{ title: "Te buscan en internet y no entienden qué hacés.", solution: "Un sitio web claro que trae consultas", href: "/servicios/sitios-web" },
+	{ title: "Para saber cuánto vendiste, tenés que pedirle un informe a alguien.", solution: "Reportes que se arman y llegan solos", href: "/servicios/automatizacion" },
 ];
 
 export const plans = [
